@@ -259,6 +259,27 @@ auth:
   type: password
   password: ${HY2_PASS}
 
+bandwidth:
+  up: 200 mbps
+  down: 200 mbps
+ignoreClientBandwidth: true
+
+outbounds:
+  - name: direct
+    type: direct
+    direct:
+      mode: 4
+      fastOpen: false
+
+quic:
+  initStreamReceiveWindow: 8388608
+  maxStreamReceiveWindow: 8388608
+  initConnReceiveWindow: 20971520
+  maxConnReceiveWindow: 20971520
+  maxIdleTimeout: 60s
+  maxIncomingStreams: 1024
+  disablePathMTUDiscovery: true
+
 masquerade:
   type: proxy
   proxy:

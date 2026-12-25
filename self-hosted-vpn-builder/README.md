@@ -3,8 +3,10 @@
 > **隐私安全说明**：本目录已完全脱敏，不含任何个人 IP、密码、密钥或云账号信息，可直接打包发给朋友或交给其他 AI Agent 复现。
 
 ## 目录内容
-- `SKILL.md`：标准 AI Agent 技能包文件（把整个文件夹交给 Antigravity / Claude Code / Codex 等 AI 工具，AI 会自动照着一步步搭建并验收）。
-- `scripts/setup_proxy_node.sh`：服务器端一键安装脚本（支持 Debian 12 / Ubuntu，集成 BBR 优化 + 3x-ui VLESS-Reality TCP 443 + Hysteria 2 UDP 8443 + 月度流量防超限自动停服）。
+- `SKILL.md`：标准 AI Agent 技能包文件（含双协议部署 + Telegram 视频防卡顿/移动端深度调优清单）。
+- `scripts/setup_proxy_node.sh`：服务器端一键安装脚本（支持 Debian 12 / Ubuntu，集成 BBR 优化 + 3x-ui VLESS-Reality TCP 443 + Hysteria 2 纯 BBR + 月度流量防超限自动停服）。
+- `clients/pc/vpn_client.py`：Windows 桌面端代理前端源码（已完全脱敏，不含任何个人 IP/UUID/Token，含 AI 专优旁路、国内上传 CDN 白名单与自动重连）。
+- `clients/android/`：Android 客户端前端与 VpnService 源码（硬件 Keystore 签名认证，APK 内零硬编码节点与密钥）。
 
 ---
 

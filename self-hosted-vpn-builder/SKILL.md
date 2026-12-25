@@ -104,7 +104,31 @@ sudo EGRESS_CAP_GIB=185 bash setup_proxy_node.sh
 
 ---
 
-## 四、交付清单模板（交给用户的最终文档）
+## 四、Telegram 视频防卡顿与移动端深度调优清单（2026-12 实战验证）
+
+遇到「手机 TCP 模式 Telegram 一直显示连接中」「看电报视频卡顿」「国内站点上传视频极慢」时，按以下 6 条逐项校对：
+
+1. **双端强制关闭 `tcpFastOpen`（TFO = `false`）**：
+   - 国内移动/联通/电信/广电 4G/5G/Wi-Fi 运营商 NAT 经常直接丢弃 TCP Fast Open（SYN+Data）包，导致 VLESS TCP 443 建连黑洞、Telegram 一直卡在「连接中」。
+   - 客户端 `sockopt.tcpFastOpen` 与服务端 Hysteria2 `outbounds.direct.fastOpen` 均必须设为 **`false`**。
+2. **Hysteria 2 双端切纯 BBR（放弃激进 Brutal 强发包）**：
+   - 手机无线/热点环境下，客户端强行按高带宽 Brutal 发包极易引发运营商 QoS 丢包重传风暴，实际速度反而不如 BBR。
+   - 服务端 `/etc/hysteria/config.yaml` 设置 `ignoreClientBandwidth: true` + `quic.disablePathMTUDiscovery: true`；客户端 `quicParams.congestion` 设为 **`"bbr"`**（`idleTimeout: 60`、`keepAlivePeriod: 8`）。
+3. **补全 Telegram 全量媒体 IP 段**：
+   - Telegram 手机端视频大量直连 IP（如新加坡 DC5 `91.108.56.x` 与媒体段 `91.108.23.x`）。
+   - 路由规则必须包含 **`geoip:telegram`** 及完整 CIDR（特别注意不要漏掉 **`91.108.20.0/22`**、**`91.108.12.0/22`**、`91.105.192.0/23`、`95.161.64.0/20`、`185.76.151.0/24`）。
+4. **移动端 TUN 53 端口 DNS 劫持分流（`dns-out`）**：
+   - Android VpnService（TUN）若将系统 DNS 指向 `8.8.8.8`，所有国内视频/站点的 DNS 查询都会绕道海外，被错解成海外 CDN IP，导致国内变慢且浪费代理流量。
+   - 在 Xray 出站增加 `{"tag": "dns-out", "protocol": "dns"}`，并在路由前段拦截 `inboundTag: ["socks-in"]`、`port: 53` 指向 `dns-out`，由内置分流 DNS 按国内走 `223.5.5.5`、海外走 `1.1.1.1` 精准分流。
+5. **国内站点隐藏 `.com` / `.ai` 上传 CDN 白名单**：
+   - 部分国内 `.cn` 站点（如 RunningHub 等）的视频/文件上传实际走独立 `.com`/`.ai` 域名（如 `*.xiaoyaoyou.com`），不会被 `*.cn` 匹配到，导致上传大视频绕道海外节点。
+   - 排查页面或抓包后，需将对应根域同时加入 Xray 内核直连规则与 Windows 系统代理 `ProxyOverride` 旁路列表。
+6. **理性判断 Telegram 自身限速**：
+   - 实测东京节点到 Telegram DC5（新加坡）延迟 ~68 ms、0% 丢包，普通（非 Premium）账号单流下载通常被 Telegram 服务端限制在 **2–4 MB/s**，且美东 DC1（~165 ms）/ 欧洲 DC4（~230 ms）频道视频天然延迟更高；代理调优的目标是消除起播卡顿、断流与丢包，拉满单流上限。
+
+---
+
+## 五、交付清单模板（交给用户的最终文档）
 
 部署完成后，向用户输出一份清晰交付单（不含多余废话）：
 1. 节点基础信息：地区、静态 IP、月度流量硬锁上限、是否有定时关机策略；

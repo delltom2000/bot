@@ -13,9 +13,12 @@ bot/
 │   └── SKILL.md                 # X（Twitter）只读高热贴发现与回贴工作台 Skill
 └── self-hosted-vpn-builder/
     ├── README.md                # 使用说明与新手防坑指南
-    ├── SKILL.md                 # GCP / AWS Lightsail 自建双协议私人代理节点 Skill
-    └── scripts/
-        └── setup_proxy_node.sh  # 一键部署脚本（VLESS+Reality TCP 443 & Hysteria 2 UDP 8443）
+    ├── SKILL.md                 # GCP / AWS Lightsail 自建双协议代理与 Telegram 调优 Skill
+    ├── scripts/
+    │   └── setup_proxy_node.sh  # 一键部署脚本（VLESS+Reality TCP 443 & Hysteria 2 纯 BBR）
+    └── clients/
+        ├── pc/vpn_client.py     # Windows 桌面客户端前端（已完全脱敏，含智能旁路与测速）
+        └── android/             # Android 硬件认证客户端源码（零硬编码密钥）
 ```
 
 ## 技能说明
