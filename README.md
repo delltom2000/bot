@@ -1,0 +1,43 @@
+# bot
+
+存放自研 Antigravity Skills 的公开仓库，每个技能独立一个子目录，按需复制到项目的 `.agents/skills/` 目录下即可自动生效。
+
+## 目录结构
+
+```text
+bot/
+├── README.md
+├── gemini-web-thinker/
+│   └── SKILL.md          # Gemini 网页端协同思考与本地统一调试 Skill
+└── x-reply-workbench/
+    └── SKILL.md          # X（Twitter）只读高热贴发现与回贴工作台 Skill
+```
+
+## 技能说明
+
+### 1. `gemini-web-thinker`
+在 Gemini 客户端不可用或希望节约 Antigravity 额度时，将需要深度思考、方案设计、复杂排查的问题交给 **Gemini 网页端**（优先 `Neon + 思考等级 中/高`），拿到结果后回到本地由 **Antigravity** 统一改代码、跑命令和测试调试。
+
+- 复用同一个浏览器标签页处理同任务追问，保留上下文并减少开销。
+- **防风控**：只发送真实、具体的技术或业务问题，禁止发无意义的模式探测或反复点击重试。
+
+### 2. `x-reply-workbench`
+以 **100% 只读扫描 + 人工审阅发送** 的方式，筛选 X 上值得互动的高热贴与互关老粉动态，按 `xai-org/x-algorithm` 权重与去重规则生成自然、无广告味、带一键复制按钮的回复清单。
+
+- 支持真老粉/互关暖场、全球 AI 破圈、中文区当日热点三种模式。
+- 严格 1 人 1 贴去重，不带 `#` 标签与硬广外链，零自动化群发风控。
+
+## 安装与使用
+
+将需要的子目录直接放到目标项目的 `.agents/skills/` 下即可：
+
+```powershell
+# 示例：克隆后复制技能到你的项目
+git clone https://github.com/delltom2000/bot.git
+Copy-Item -Recurse .\bot\gemini-web-thinker <你的项目>\.agents\skills\
+Copy-Item -Recurse .\bot\x-reply-workbench <你的项目>\.agents\skills\
+```
+
+## 安全提示
+
+本仓库为**公开仓库**，切勿提交任何密钥、`.env`、`config.json`、Cookie、个人账号令牌或业务隐私数据。
